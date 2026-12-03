@@ -10,11 +10,15 @@ import json
 from dotenv import load_dotenv
 from google import genai
 
-model=load(r'D:\ml_project_kanak\backend\stroke_prediction_model.joblib')
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+
+model=load(BASE_DIR / "stroke_prediction_model.joblib")
 
 # SHAP explainer setup
 background_data = pd.read_csv(
-    r'D:\ml_project_kanak\backend\healthcare-dataset-stroke-data.csv'
+    BASE_DIR / "healthcare-dataset-stroke-data.csv"
 )
 
 background_data = background_data.drop(

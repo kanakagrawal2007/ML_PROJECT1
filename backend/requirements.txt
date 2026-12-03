@@ -2,3 +2,9 @@ flask
 pandas
 joblib
 flask-cors
+shap
+numpy
+scikit-learn
+python-dotenv
+google-genai
+gunicorn
