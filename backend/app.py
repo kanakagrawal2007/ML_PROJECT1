@@ -155,6 +155,26 @@ def save_assessment():
         print("Save Assessment Error:", str(e))
         return jsonify({"error": "Unable to save assessment"}), 500
 
+@app.route('/assessment-history', methods=['GET'])
+def assessment_history():
+    try:
+        response = (
+            supabase.table("assessments")
+            .select("*")
+            .order("created_at", desc=True)
+            .execute()
+        )
+
+        return jsonify({
+            "assessments": response.data
+        }), 200
+
+    except Exception as e:
+        print("Assessment History Error:", str(e))
+        return jsonify({
+            "error": "Unable to fetch assessment history"
+        }), 500
+
 @app.route('/')
 def home():
     return "welcome to the stroke prediction API"

@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import "./Results.css";
 
-function Results({ formData, result, explanations=[], onNewAssessment, onBack ,}) {
+function Results({ formData, result, explanations=[], onNewAssessment, onBack ,onHistory,}) {
   const isPositive = Number(result) === 1;
 
   const [report, setReport] = useState("");
@@ -130,8 +130,8 @@ const maxContribution = Math.max(
             ▦　Dashboard
           </button>
           <button onClick={onNewAssessment}>⊞　New Assessment</button>
-          <button onClick={onBack}>◴　Assessment History</button>
-          <button onClick={onBack}>♧　About the Model</button>
+          <button onClick={onHistory}>◴　Assessment History</button>
+          
         </nav>
 
         <div className="results-promo">

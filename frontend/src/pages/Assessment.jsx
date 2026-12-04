@@ -10,6 +10,7 @@ function Assessment({
   result,
   error,
   onBack,
+  onHistory,
 }) {
   const [activeMenu, setActiveMenu] = useState("New Assessment");
   const [notice, setNotice] = useState("");
@@ -53,23 +54,18 @@ function Assessment({
   handleSubmit(e);
 };
   const menuClick = (item) => {
-    setActiveMenu(item);
+  setActiveMenu(item);
 
-    if (item === "Dashboard") {
-      onBack();
-    } else if (item === "New Assessment") {
-  resetForm();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-  setNotice("");
-    } else {
-      setNotice(
-        item === "Assessment History"
-          ? "Your assessment history will be available here."
-          : "Model information will be available here."
-      );
-    }
-  };
-
+  if (item === "Dashboard") {
+    onBack();
+  } else if (item === "New Assessment") {
+    resetForm();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    setNotice("");
+  } else if (item === "Assessment History") {
+    onHistory();
+  }
+};
   return (
     <div className="assessment-layout">
 
@@ -87,7 +83,6 @@ function Assessment({
             ["▦", "Dashboard"],
             ["⊞", "New Assessment"],
             ["◴", "Assessment History"],
-            ["♧", "About the Model"],
           ].map(([icon, item]) => (
             <button
               key={item}

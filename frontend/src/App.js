@@ -3,6 +3,7 @@ import "./App.css";
 import BrainModel from "./BrainModel";
 import Assessment from "./pages/Assessment";
 import Results from "./pages/Results";
+import AssessmentHistory from "./pages/AssessmentHistory";
 
 const initialForm = {
   gender: "",
@@ -19,6 +20,7 @@ const initialForm = {
 
 function App() {
   const [page, setPage] = useState("home");
+  const [history, setHistory] = useState([]);
   const [formData, setFormData] = useState(initialForm);
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
@@ -43,7 +45,10 @@ function App() {
   setError("");
   window.scrollTo({ top: 0, behavior: "smooth" });
 };
-
+const openHistory = () => {
+  setPage("history");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
   const handleChange = (e) => {
   const { name, value } = e.target;
 
@@ -282,6 +287,7 @@ const handleSubmit = async (event) => {
     formData={formData}
     handleChange={handleChange}
     handleSubmit={handleSubmit}
+    onHistory={openHistory}
     loading={loading}
     result={result}
     error={error}
@@ -290,12 +296,15 @@ const handleSubmit = async (event) => {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }}
   />
+  ) : page === "history" ? (
+  <AssessmentHistory />
 ) : (
   <Results
     formData={formData}
     result={result}
     explanations={explanations}
     onNewAssessment={openAssessment}
+    onHistory={openHistory}
     onBack={() => {
       setPage("assessment");
       window.scrollTo({ top: 0, behavior: "smooth" });
