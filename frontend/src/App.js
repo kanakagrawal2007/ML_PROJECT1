@@ -53,46 +53,79 @@ function App() {
   }));
 };
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-    setLoading(true);
-    setError("");
-    setResult(null);
 
-    const payload = {
-      ...formData,
-      age: Number(formData.age),
-      hypertension: Number(formData.hypertension),
-      heart_disease: Number(formData.heart_disease),
-      avg_glucose_level: Number(formData.avg_glucose_level),
-      bmi: Number(formData.bmi),
-    };
+const handleSubmit = async (event) => {
+  event.preventDefault();
+  setLoading(true);
+  setError("");
+  setResult(null);
 
-    try {
-      const response = await fetch("https://strokeguard-c44b.onrender.com/predict", {
+  const payload = {
+    ...formData,
+    age: Number(formData.age),
+    hypertension: Number(formData.hypertension),
+    heart_disease: Number(formData.heart_disease),
+    avg_glucose_level: Number(formData.avg_glucose_level),
+    bmi: Number(formData.bmi),
+  };
+
+  try {
+    const response = await fetch(
+      "https://strokeguard-c44b.onrender.com/predict",
+      {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
-      });
-
-      const data = await response.json();
-      if (!response.ok) {
-        throw new Error(data.error || "Unable to process the assessment.");
       }
-      setResult(data.stroke);
-setExplanations(data.explanations || []);
-setPage("results");
-window.scrollTo({ top: 0, behavior: "smooth" });
-    } catch (err) {
-      setError(
-        err.message === "Failed to fetch"
-          ? "Could not connect to the prediction server. Please make sure the Flask backend is running."
-          : err.message
-      );
-    } finally {
-      setLoading(false);
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Unable to process the assessment.");
     }
-  };
+
+    setResult(data.stroke);
+    setExplanations(data.explanations || []);
+
+    // Save assessment in Supabase through Flask backend
+    try {
+      const saveResponse = await fetch(
+        "https://strokeguard-c44b.onrender.com/save-assessment",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            patient_data: payload,
+            prediction: data.stroke,
+            explanations: data.explanations || [],
+          }),
+        }
+      );
+
+      if (!saveResponse.ok) {
+        console.error("Assessment history could not be saved.");
+      } else {
+        console.log("Assessment saved successfully!");
+      }
+    } catch (saveError) {
+      console.error("History save error:", saveError);
+    }
+
+    setPage("results");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+  } catch (err) {
+    setError(
+      err.message === "Failed to fetch"
+        ? "Could not connect to the prediction server. Please make sure the Flask backend is running."
+        : err.message
+    );
+  } finally {
+    setLoading(false);
+  }
+};
+
 
   const nav = (
     <>

@@ -9,8 +9,9 @@ import os
 import json
 from dotenv import load_dotenv
 from google import genai
-
+from supabase import create_client
 from pathlib import Path
+
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -91,9 +92,20 @@ def get_shap_explanations(input_data):
 
     return result
 
-app=Flask(__name__)
+app = Flask(__name__)
+
 load_dotenv()
+
 CORS(app)
+
+# Supabase Database Connection
+SUPABASE_URL = os.getenv("SUPABASE_URL")
+SUPABASE_SECRET_KEY = os.getenv("SUPABASE_SECRET_KEY")
+
+supabase = create_client(
+    SUPABASE_URL,
+    SUPABASE_SECRET_KEY
+)
 
 @app.route('/predict',methods=['POST'])
 def predict():
@@ -107,6 +119,41 @@ def predict():
         return jsonify({"stroke": int(prediction), "explanations": explanations}), 200
     except Exception as e:
         return jsonify({"error":str(e)}),500
+
+@app.route('/save-assessment', methods=['POST'])
+def save_assessment():
+    try:
+        data = request.get_json()
+
+        if not data:
+            return jsonify({"error": "No assessment data received"}), 400
+
+        patient_data = data.get("patient_data")
+        prediction = data.get("prediction")
+        explanations = data.get("explanations", [])
+
+        if not isinstance(patient_data, dict):
+            return jsonify({"error": "Invalid patient data"}), 400
+
+        if prediction not in [0, 1]:
+            return jsonify({"error": "Invalid prediction"}), 400
+
+        record = {
+            "patient_data": patient_data,
+            "prediction": int(prediction),
+            "explanations": explanations
+        }
+
+        response = supabase.table("assessments").insert(record).execute()
+
+        return jsonify({
+            "message": "Assessment saved successfully",
+            "assessment": response.data
+        }), 201
+
+    except Exception as e:
+        print("Save Assessment Error:", str(e))
+        return jsonify({"error": "Unable to save assessment"}), 500
 
 @app.route('/')
 def home():

@@ -9,3 +9,4 @@ python-dotenv
 google-genai
 gunicorn
 imbalanced-learn
+supabase
