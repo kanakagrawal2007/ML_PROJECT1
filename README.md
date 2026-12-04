@@ -2,7 +2,7 @@
 
 StrokeGuard AI is a full-stack machine learning web application for preliminary brain stroke risk screening. It combines a scikit-learn / imbalanced-learn classification pipeline, **SHAP** model explainability, an interactive **React + Three.js** frontend, **Supabase** assessment history persistence, and **Google Gemini** AI-generated educational assessment summaries.
 
-> **Medical Disclaimer:** This platform is designed for educational and preliminary screening purposes only. It is not a medical diagnosis and does not replace professional medical advice, diagnosis, or treatment.
+> **Medical Disclaimer:** This platform is designed for educational and preliminary screening purposes only. It is not a medical diagnosis and does not replace professional medical advice, diagnosis, or treatment. Model predictions may contain errors and should not be used for clinical decision-making. Always consult a qualified healthcare professional for proper medical evaluation and guidance.
 
 ---
 
@@ -55,6 +55,7 @@ ml_project_1/
 - **SHAP Feature Explainability:** Computes per-prediction feature contributions via `shap.LinearExplainer`, aggregating one-hot encoded columns back to the original 10 input features and sorting by absolute impact.
 - **Assessment History Persistence (Supabase):** Automatically saves each assessment (`patient_data`, `prediction`, `explanations`) to a Supabase `assessments` table and displays past records (`High Stroke Risk` / `Low Stroke Risk`, ID, and timestamp) on the **Assessment History** page.
 - **AI-Generated Assessment Summary:** Generates an educational 5-section report via Google Gemini (`gemini-3.5-flash-lite` through `google-genai`) with browser print/PDF export (`window.print()`).
+- - **Flask REST API:** for backend integration.
 
 ---
 
