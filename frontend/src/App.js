@@ -20,7 +20,7 @@ const initialForm = {
 
 function App() {
   const [page, setPage] = useState("home");
-  const [history, setHistory] = useState([]);
+  
   const [formData, setFormData] = useState(initialForm);
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
