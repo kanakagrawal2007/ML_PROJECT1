@@ -160,7 +160,7 @@ def assessment_history():
     try:
         response = (
             supabase.table("assessments")
-            .select("*")
+            .select("id,prediction,created_at")
             .order("created_at", desc=True)
             .execute()
         )
